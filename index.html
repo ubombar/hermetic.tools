@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>heretic — trust nothing the agent says</title>
-<meta name="description" content="heretic: isolated research environments for autonomous AI agents. The agent may do anything. Nothing it does is canon until you run it yourself.">
+<title>hermetic — sealed, traceable agent research</title>
+<meta name="description" content="hermetic: isolated research environments for autonomous AI agents. The agent may do anything. Nothing it does is canon until you run it yourself.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🜏</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@
     </g>
   </svg>
   <div class="title">
-    <h1 class="glitch" id="name">heretic<span class="tld">.tools</span></h1>
+    <h1 class="glitch" id="name">hermetic<span class="tld">.tools</span></h1>
     <p class="tagline">The agent may do <b>anything</b>.<br>Nothing it does is <b>canon</b> until you run it yourself.</p>
   </div>
   <div class="scroll-hint">↓ DESCEND ↓</div>
@@ -242,7 +242,7 @@
   <section class="fade">
     <h2><span class="num">CAPUT I</span>On the Untrustworthiness of Agents</h2>
     <p class="drop">Agents are swift at exploratory research, and that is precisely the problem. A figure in a report may come from a script that no longer exists, from data that was quietly modified, or from a run that never happened at all.</p>
-    <p><em>heretic</em> is a small command-line tool that provisions isolated research environments for autonomous agents (Claude Code) and separates <strong>working</strong> from <strong>publishing</strong>. Inside its cell the agent explores, writes, tests, and iterates as much as it likes. None of it is believed.</p>
+    <p><em>hermetic</em> is a small command-line tool that provisions isolated research environments for autonomous agents (Claude Code) and separates <strong>working</strong> from <strong>publishing</strong>. Inside its cell the agent explores, writes, tests, and iterates as much as it likes. None of it is believed.</p>
     <p>A result becomes scripture only when <em>you</em>, the human, execute the agent's submitted code from outside, in a clean container, with its provenance recorded, and accept what comes out.</p>
   </section>
 
@@ -290,15 +290,15 @@
     <pre class="ritual"><span class="r"> AGENT CONTAINER (untrusted)</span>                 <span class="g">HOST (human)</span>
  ───────────────────────────                 ────────────
  explore, test, commit
- <span class="w">heretic-agent submit</span>
+ <span class="w">hermetic-agent submit</span>
    validate commit and manifest
-   write  mailbox/requests/&lt;sha&gt;   <span class="r">───────►</span>  <span class="w">heretic submissions</span>
-   wait for mailbox/responses/&lt;sha&gt;          <span class="w">heretic run &lt;sha&gt;</span>
+   write  mailbox/requests/&lt;sha&gt;   <span class="r">───────►</span>  <span class="w">hermetic submissions</span>
+   wait for mailbox/responses/&lt;sha&gt;          <span class="w">hermetic run &lt;sha&gt;</span>
                                                archive commit,
                                                run in fresh container
                                                <span class="r">failed ──► answer written</span>
-                                             <span class="w">heretic accept &lt;sha&gt;</span>
-                                             <span class="w">heretic reject &lt;sha&gt; --reason</span>
+                                             <span class="w">hermetic accept &lt;sha&gt;</span>
+                                             <span class="w">hermetic reject &lt;sha&gt; --reason</span>
                                    <span class="g">◄───────</span>    answer written to mailbox
    print answer, exit</pre>
     <p style="margin-top:1.2rem">Host and agent speak only through files in a mailbox. A request without an answer is pending; a request with an answer is done. Interrupt anything, at any time. Nothing is lost but patience.</p>
@@ -332,7 +332,7 @@
 </main>
 
 <footer>
-  <p>heretic.tools · a tool for researchers who have learned not to believe</p>
+  <p>hermetic.tools · sealed environments for researchers who have learned not to believe</p>
   <p style="margin-top:.6rem">status: <span class="status">design phase · not yet released</span></p>
 </footer>
 
@@ -366,13 +366,13 @@ addEventListener('pointermove', e => {
 // terminal liturgy
 const script = [
   ['c', '# the agent has been busy. let us see what it claims.'],
-  ['p', '$ ', 'heretic submissions'],
+  ['p', '$ ', 'hermetic submissions'],
   ['o', 'a1b2c3  rtt-study  pending   "Median RTT per country"'],
-  ['p', '$ ', 'heretic run a1b2c3'],
+  ['p', '$ ', 'hermetic run a1b2c3'],
   ['o', '→ archiving commit a1b2c3 ...\n→ fresh container, declared inputs only\n→ uv run main.py\n✓ succeeded in 41.7s'],
-  ['p', '$ ', 'heretic show a1b2c3'],
+  ['p', '$ ', 'hermetic show a1b2c3'],
   ['o', 'commit:   a1b2c3d4\nimage:    sha256:9f2e…c01a\ninputs:   measurement-docs@1, measurements.ping_2025\noutputs:  rtt_by_country.parquet  (sha256:41d0…)\n          rtt_by_country.png      (sha256:7be3…)'],
-  ['p', '$ ', 'heretic accept a1b2c3'],
+  ['p', '$ ', 'hermetic accept a1b2c3'],
   ['g', '✦ published as rtt-by-country@1. it is now canon. ✦'],
   ['c', '# the agent is notified. it cannot change what was written.'],
 ];
