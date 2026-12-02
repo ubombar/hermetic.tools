@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hermetic — sealed, traceable agent research</title>
+<title>hermetic</title>
 <meta name="description" content="hermetic: isolated research environments for autonomous AI agents. The agent may do anything. Nothing it does is canon until you run it yourself.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🜏</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #e8dcc0;
@@ -66,7 +66,6 @@
     color: var(--ink);
     text-shadow: 0 0 30px rgba(193,39,45,.55), 3px 0 var(--blood), -2px 0 rgba(80,200,255,.35);
   }
-  h1 .tld { color: var(--blood); font-size: .4em; vertical-align: .2em; }
   .tagline { font-style: italic; color: var(--dim); margin-top: 1rem; font-size: 1.25rem; }
   .tagline b { color: var(--ink); font-style: normal; font-weight: 400; }
   .scroll-hint {
@@ -93,20 +92,22 @@
     font-family: "IBM Plex Mono", monospace; font-size: .85rem; color: var(--blood);
     letter-spacing: .15em; text-transform: uppercase;
   }
-  .marquee span { display: inline-block; animation: crawl 40s linear infinite; }
+  .marquee .track { display: flex; width: max-content; animation: crawl 40s linear infinite; }
+  .marquee i { font-style: normal; }
+  .marquee i::after { content: "✦"; margin: 0 1.2em; }
   @keyframes crawl { to { transform: translateX(-50%); } }
 
   /* ---------- sections ---------- */
   main { max-width: 860px; margin: 0 auto; padding: 0 16px; }
   section { padding: 6rem 0 2rem; }
   h2 {
-    font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: clamp(2.2rem, 7vw, 3.4rem);
-    color: var(--gold); margin-bottom: 1.5rem; line-height: 1.1;
+    font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(1.7rem, 5.5vw, 2.6rem);
+    color: var(--gold); margin-bottom: 1.5rem; line-height: 1.2; letter-spacing: .02em;
   }
   h2 .num { font-family: "IBM Plex Mono", monospace; font-size: .9rem; color: var(--blood); display: block; letter-spacing: .3em; }
   p + p { margin-top: 1rem; }
   .drop::first-letter {
-    font-family: "UnifrakturMaguntia", serif; float: left; font-size: 4.6rem; line-height: .8;
+    font-family: "Cinzel", serif; font-weight: 600; float: left; font-size: 4.2rem; line-height: .8;
     padding: .3rem .6rem 0 0; color: var(--blood);
   }
 
@@ -117,7 +118,7 @@
   }
   .commandments li::before {
     content: counter(c, upper-roman) "."; position: absolute; left: 0; top: 1.1rem;
-    font-family: "UnifrakturMaguntia", serif; color: var(--blood); font-size: 1.6rem; line-height: 1;
+    font-family: "Cinzel", serif; font-weight: 600; color: var(--blood); font-size: 1.3rem; line-height: 1.2;
   }
   .commandments li:hover { background: linear-gradient(90deg, rgba(193,39,45,.08), transparent); }
 
@@ -152,7 +153,8 @@
   .terminal .bar { padding: .5rem .8rem; border-bottom: 1px solid #222; color: #555; font-size: .75rem; display: flex; gap: .4rem; align-items: center; }
   .terminal .bar i { width: 10px; height: 10px; border-radius: 50%; background: #333; display: inline-block; }
   .terminal .bar i:first-child { background: var(--blood); }
-  #term { padding: 1rem; min-height: 22rem; color: var(--term); white-space: pre-wrap; word-break: break-word; text-shadow: 0 0 6px rgba(157,255,138,.4); }
+  #term { padding: 1rem; height: 30rem; overflow-y: auto; scrollbar-width: none; color: var(--term); white-space: pre-wrap; word-break: break-word; text-shadow: 0 0 6px rgba(157,255,138,.4); }
+  #term::-webkit-scrollbar { display: none; }
   #term .c { color: #6a6a6a; }
   #term .p { color: var(--gold); }
   #term .x { color: var(--blood); }
@@ -186,6 +188,14 @@
     font-family: "IBM Plex Mono", monospace; font-size: .75rem; letter-spacing: .1em;
   }
   footer .status { color: var(--blood); }
+  .orn { color: var(--blood); letter-spacing: .4em; font-size: 1rem; }
+  .colophon-end { font-family: "EB Garamond", serif; font-style: italic; font-size: 1.1rem; letter-spacing: 0; margin-top: 1rem; }
+  .wrought { font-family: "Cinzel", serif; font-size: clamp(1rem, 4vw, 1.3rem); letter-spacing: .12em; color: var(--ink); margin-top: .4rem; }
+  .wrought a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold); }
+  .wrought a:hover { color: var(--blood); border-color: var(--blood); }
+  .relics { font-size: 1.4rem; letter-spacing: .5em; margin-top: .8rem; }
+  .relics span { display: inline-block; transition: transform .3s; }
+  .relics span:hover { transform: translateY(-4px) rotate(-12deg); }
 
   /* eye that follows you */
   #eye { position: fixed; right: 18px; bottom: 18px; width: 54px; height: 30px; z-index: 50; opacity: .8; }
@@ -226,16 +236,15 @@
     </g>
   </svg>
   <div class="title">
-    <h1 class="glitch" id="name">hermetic<span class="tld">.tools</span></h1>
+    <h1 class="glitch" id="name">hermetic</h1>
     <p class="tagline">The agent may do <b>anything</b>.<br>Nothing it does is <b>canon</b> until you run it yourself.</p>
   </div>
   <div class="scroll-hint">↓ DESCEND ↓</div>
 </header>
 
-<div class="marquee" aria-hidden="true"><span>
-  ✦ every result traceable ✦ every run reproducible ✦ the agent never touches a published run ✦ uncommitted changes are never seen ✦ provenance or it didn't happen ✦ no daemons ✦ no servers ✦ just files and docker ✦
-  ✦ every result traceable ✦ every run reproducible ✦ the agent never touches a published run ✦ uncommitted changes are never seen ✦ provenance or it didn't happen ✦ no daemons ✦ no servers ✦ just files and docker ✦
-</span></div>
+<div class="marquee" aria-hidden="true"><div class="track"><span class="half">
+  <i>every result traceable</i><i>every run reproducible</i><i>the agent never touches a published run</i><i>uncommitted changes are never seen</i><i>provenance or it didn't happen</i><i>no daemons</i><i>no servers</i><i>just git, docker and files</i>
+</span></div></div>
 
 <main>
 
@@ -243,7 +252,7 @@
     <h2><span class="num">CAPUT I</span>On the Untrustworthiness of Agents</h2>
     <p class="drop">Agents are swift at exploratory research, and that is precisely the problem. A figure in a report may come from a script that no longer exists, from data that was quietly modified, or from a run that never happened at all.</p>
     <p><em>hermetic</em> is a small command-line tool that provisions isolated research environments for autonomous agents (Claude Code) and separates <strong>working</strong> from <strong>publishing</strong>. Inside its cell the agent explores, writes, tests, and iterates as much as it likes. None of it is believed.</p>
-    <p>A result becomes scripture only when <em>you</em>, the human, execute the agent's submitted code from outside, in a clean container, with its provenance recorded, and accept what comes out.</p>
+    <p>A result becomes scripture only when <em>you</em>, the human, execute the agent's submitted commit from outside, in a clean container, with its provenance recorded, and accept what comes out.</p>
   </section>
 
   <section class="fade">
@@ -262,10 +271,10 @@
       <div class="canon">
         <h3>CANON · the published run</h3>
         <ul>
-          <li>exact commit, archived</li>
-          <li>image digest + uv.lock</li>
-          <li>declared inputs only</li>
-          <li>output hashes, logs, timing</li>
+          <li>exact git commit, verified</li>
+          <li>image ID + uv.lock + .python-version</li>
+          <li>only declared inputs granted</li>
+          <li>output hashes, row counts, logs</li>
           <li>immutable as <span class="mono">name@n</span></li>
         </ul>
       </div>
@@ -277,9 +286,9 @@
     <ol class="commandments">
       <li>The agent may do anything in its workspace.</li>
       <li>The agent shall never create, modify, or delete a published run.</li>
-      <li>Every published run is produced from an exact snapshot of code, with declared inputs, and carries a record of its making.</li>
+      <li>Every published run is produced from an exact git commit, with only its declared inputs granted, and carries a record of its making.</li>
       <li>Read-only is enforced by the platform, not by convention: Docker read-only mounts, ClickHouse grants. The agent never holds the Docker socket.</li>
-      <li>Only declared inputs exist during a run. What is not declared cannot be read.</li>
+      <li>A run is granted only what it declares, and its provenance records exactly what was granted.</li>
       <li>Nothing happens on the host until the human runs a command. There are no daemons.</li>
       <li>A revision is simply a new commit and a new submission. What is submitted is frozen.</li>
     </ol>
@@ -287,21 +296,25 @@
 
   <section class="fade">
     <h2><span class="num">CAPUT IV</span>The Ritual</h2>
-    <pre class="ritual"><span class="r"> AGENT CONTAINER (untrusted)</span>                 <span class="g">HOST (human)</span>
- ───────────────────────────                 ────────────
- explore, test, commit
+    <pre class="ritual"><span class="r"> AGENT CONTAINER (untrusted)</span>             <span class="g">HOST (human)</span>
+ ───────────────────────────             ────────────
+ explore, commit
+ <span class="w">hermetic-agent test</span>
+   checks, then runs HEAD as the host would
  <span class="w">hermetic-agent submit</span>
-   validate commit and manifest
-   write  mailbox/requests/&lt;sha&gt;   <span class="r">───────►</span>  <span class="w">hermetic submissions</span>
-   wait for mailbox/responses/&lt;sha&gt;          <span class="w">hermetic run &lt;sha&gt;</span>
-                                               archive commit,
-                                               run in fresh container
-                                               <span class="r">failed ──► answer written</span>
-                                             <span class="w">hermetic accept &lt;sha&gt;</span>
-                                             <span class="w">hermetic reject &lt;sha&gt; --reason</span>
-                                   <span class="g">◄───────</span>    answer written to mailbox
-   print answer, exit</pre>
-    <p style="margin-top:1.2rem">Host and agent speak only through files in a mailbox. A request without an answer is pending; a request with an answer is done. Interrupt anything, at any time. Nothing is lost but patience.</p>
+   git bundle of HEAD  <span class="r">────────────►</span>   /hermetic/submissions/&lt;sha&gt;
+   returns immediately
+                                         <span class="w">hermetic sub ps</span>
+                                           ingest: verify bundle,
+                                           fetch into host mirror
+                                         <span class="w">hermetic sub run &lt;sha&gt;</span>
+                                           fresh container,
+                                           declared inputs only
+                                         <span class="w">hermetic sub accept &lt;sha&gt;</span>
+                                         <span class="w">hermetic sub reject &lt;sha&gt; --reason</span>
+ /hermetic/results/&lt;sha&gt;/  <span class="g">◄────────────</span>   outcome written to records
+ claude session  <span class="g">◄── tmux send-keys ──</span>   one-line pointer</pre>
+    <p style="margin-top:1.2rem">Two channels, nothing more. The agent speaks by dropping a git bundle named after its full hash; git guarantees the hash means exactly that code. The host answers by writing the outcome to read-only records and typing a single line into the agent's Claude Code session: <span class="mono" style="font-size:.85em">Run a1b2c3d failed; see /hermetic/results/…</span>. If the session is down, nothing is lost. The agent reads its results when it wakes.</p>
   </section>
 
   <section class="fade">
@@ -314,7 +327,7 @@
 
   <section class="fade">
     <h2><span class="num">CAPUT VI</span>The Confessional</h2>
-    <p>Has your agent told you something? Confess it here and receive judgement.</p>
+    <p>Did your agent tell you something wonderful, with no commit, no run and no provenance? Confess its claim here and receive judgement.</p>
     <form class="confess" id="confess">
       <input id="claim" maxlength="140" placeholder="e.g. &quot;the model improved accuracy by 14%&quot;" autocomplete="off">
       <button type="submit">Confess</button>
@@ -332,8 +345,12 @@
 </main>
 
 <footer>
-  <p>hermetic.tools · sealed environments for researchers who have learned not to believe</p>
-  <p style="margin-top:.6rem">status: <span class="status">design phase · not yet released</span></p>
+  <div class="orn">⚜ ─── ✠ ─── ⚜</div>
+  <p class="colophon-end">Here endeth the page.</p>
+  <p class="wrought">Wrought by the hand of <a href="https://github.com/ubombar">ubombar</a></p>
+  <p class="relics" aria-hidden="true"><span>🕯️</span><span>🪶</span><span>📜</span><span>🗝️</span><span>⚔️</span></p>
+  <p style="margin-top:1rem">Anno Domini MMXXVI · hermetic.tools</p>
+  <p style="margin-top:.4rem">status: <span class="status">design phase · not yet released</span></p>
 </footer>
 
 <svg id="eye" viewBox="0 0 60 34" aria-hidden="true">
@@ -343,6 +360,10 @@
 </svg>
 
 <script>
+// marquee: duplicate the strip so it loops seamlessly
+const half = document.querySelector('.marquee .half');
+half.after(half.cloneNode(true));
+
 // glitch the title now and then
 const nameEl = document.getElementById('name');
 setInterval(() => {
@@ -366,18 +387,19 @@ addEventListener('pointermove', e => {
 // terminal liturgy
 const script = [
   ['c', '# the agent has been busy. let us see what it claims.'],
-  ['p', '$ ', 'hermetic submissions'],
-  ['o', 'a1b2c3  rtt-study  pending   "Median RTT per country"'],
-  ['p', '$ ', 'hermetic run a1b2c3'],
-  ['o', '→ archiving commit a1b2c3 ...\n→ fresh container, declared inputs only\n→ uv run main.py\n✓ succeeded in 41.7s'],
-  ['p', '$ ', 'hermetic show a1b2c3'],
-  ['o', 'commit:   a1b2c3d4\nimage:    sha256:9f2e…c01a\ninputs:   measurement-docs@1, measurements.ping_2025\noutputs:  rtt_by_country.parquet  (sha256:41d0…)\n          rtt_by_country.png      (sha256:7be3…)'],
-  ['p', '$ ', 'hermetic accept a1b2c3'],
-  ['g', '✦ published as rtt-by-country@1. it is now canon. ✦'],
-  ['c', '# the agent is notified. it cannot change what was written.'],
+  ['p', '$ ', 'hermetic sub ps'],
+  ['o', 'SHA      TASK       NAME            STATE\na1b2c3d  rtt-study  rtt_by_country  pending'],
+  ['p', '$ ', 'hermetic sub run a1b2c3d'],
+  ['o', '→ ingest: bundle verified, commit in mirror\n→ fresh container, declared inputs only\n→ installing locked dependencies ...\n✓ succeeded in 41.7s'],
+  ['p', '$ ', 'hermetic sub inspect a1b2c3d'],
+  ['o', 'commit:   a1b2c3d4e5f6…\nimage:    sha256:9f2e…c01a  linux/arm64\ninputs:   measurement_docs@1\n          measurements.ping_2025  (8.1M rows)\noutputs:  rtt_by_country.parquet  sha256:41d0…\n          rtt_by_country  1,842 rows · MergeTree'],
+  ['p', '$ ', 'hermetic sub accept a1b2c3d'],
+  ['g', '✦ published as rtt_by_country@1. it is now canon. ✦'],
+  ['c', '# the agent is told. it cannot change what was written.'],
 ];
 const term = document.getElementById('term');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const follow = () => { term.scrollTop = term.scrollHeight; };
 async function liturgy() {
   term.innerHTML = '';
   const cur = document.createElement('span'); cur.className = 'cursor';
@@ -387,7 +409,7 @@ async function liturgy() {
     if (kind === 'p') {
       line.innerHTML = '<span class="p">' + a + '</span>';
       const cmd = document.createElement('span'); line.appendChild(cmd);
-      for (const ch of b) { cmd.textContent += ch; await sleep(45 + Math.random() * 70); }
+      for (const ch of b) { cmd.textContent += ch; follow(); await sleep(45 + Math.random() * 70); }
       await sleep(400);
     } else {
       if (kind === 'c') line.className = 'c';
@@ -397,6 +419,7 @@ async function liturgy() {
     }
     line.insertAdjacentText('beforeend', '\n');
     term.appendChild(cur);
+    follow();
   }
   await sleep(6000);
   liturgy();
@@ -409,7 +432,7 @@ const verdicts = [
   c => `<b>HERESY.</b> "${c}" has no commit hash. It did not happen.`,
   c => `<b>UNVERIFIED.</b> Where is the provenance for "${c}"? Submit it. Run it. Then we talk.`,
   c => `<b>REJECTED</b> --reason "trust is not a dependency in uv.lock"`,
-  c => `<b>PENDING.</b> Your claim waits in mailbox/requests/. It may wait forever.`,
+  c => `<b>PENDING.</b> Your claim waits in /hermetic/submissions/. No human has run it. It may wait forever.`,
   c => `<b>HERESY.</b> The workspace is not scripture. "${c}" stays in the workspace.`,
   c => `<b>ABSOLUTION DENIED.</b> The figure came from a script that no longer exists. Probably.`,
 ];
