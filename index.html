@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heretic — trust nothing the agent says</title>
+<meta name="description" content="heretic: isolated research environments for autonomous AI agents. The agent may do anything. Nothing it does is canon until you run it yourself.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🜏</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #e8dcc0;
+    --dim: #8a7f6a;
+    --blood: #c1272d;
+    --ash: #0d0b09;
+    --char: #17130f;
+    --gold: #c9a24a;
+    --term: #9dff8a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ash);
+    color: var(--ink);
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+  /* film grain */
+  body::before {
+    content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 100;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.09'/></svg>");
+    animation: grain 1s steps(6) infinite;
+  }
+  @keyframes grain {
+    0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-4%)}
+    60%{transform:translate(-4%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)}
+  }
+  /* scanlines */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 99;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  }
+
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  a { color: var(--gold); }
+
+  /* ---------- hero ---------- */
+  header {
+    min-height: 100vh; display: grid; place-items: center; text-align: center;
+    position: relative; padding: 4rem 16px;
+  }
+  .sigil {
+    width: min(78vw, 520px); height: auto; position: absolute; opacity: .55;
+    animation: spin 120s linear infinite;
+  }
+  .sigil.inner { width: min(48vw, 320px); animation-duration: 47s; animation-direction: reverse; opacity: .4; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .title { position: relative; z-index: 2; }
+  h1 {
+    font-family: "UnifrakturMaguntia", serif; font-weight: 400;
+    font-size: clamp(4rem, 17vw, 11rem); line-height: .9;
+    color: var(--ink);
+    text-shadow: 0 0 30px rgba(193,39,45,.55), 3px 0 var(--blood), -2px 0 rgba(80,200,255,.35);
+  }
+  h1 .tld { color: var(--blood); font-size: .4em; vertical-align: .2em; }
+  .tagline { font-style: italic; color: var(--dim); margin-top: 1rem; font-size: 1.25rem; }
+  .tagline b { color: var(--ink); font-style: normal; font-weight: 400; }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-family: "IBM Plex Mono", monospace; font-size: .75rem; color: var(--dim);
+    letter-spacing: .3em; animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes breathe { 50% { opacity: .2; } }
+
+  .glitch { position: relative; display: inline-block; }
+  .glitch.on { animation: jitter .25s steps(2) 2; }
+  @keyframes jitter {
+    0% { transform: translate(0); clip-path: inset(0 0 0 0); }
+    25% { transform: translate(-4px, 2px); clip-path: inset(20% 0 40% 0); }
+    50% { transform: translate(5px, -1px); clip-path: inset(60% 0 5% 0); }
+    75% { transform: translate(-2px, 0); clip-path: inset(5% 0 70% 0); }
+    100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee {
+    border-block: 1px solid var(--blood); background: var(--char);
+    overflow: hidden; white-space: nowrap; padding: .6rem 0;
+    font-family: "IBM Plex Mono", monospace; font-size: .85rem; color: var(--blood);
+    letter-spacing: .15em; text-transform: uppercase;
+  }
+  .marquee span { display: inline-block; animation: crawl 40s linear infinite; }
+  @keyframes crawl { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  main { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 6rem 0 2rem; }
+  h2 {
+    font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: clamp(2.2rem, 7vw, 3.4rem);
+    color: var(--gold); margin-bottom: 1.5rem; line-height: 1.1;
+  }
+  h2 .num { font-family: "IBM Plex Mono", monospace; font-size: .9rem; color: var(--blood); display: block; letter-spacing: .3em; }
+  p + p { margin-top: 1rem; }
+  .drop::first-letter {
+    font-family: "UnifrakturMaguntia", serif; float: left; font-size: 4.6rem; line-height: .8;
+    padding: .3rem .6rem 0 0; color: var(--blood);
+  }
+
+  .commandments { list-style: none; counter-reset: c; margin-top: 2rem; }
+  .commandments li {
+    counter-increment: c; padding: 1.1rem 0 1.1rem 4rem; position: relative;
+    border-top: 1px dashed #3a3128;
+  }
+  .commandments li::before {
+    content: counter(c, upper-roman) "."; position: absolute; left: 0; top: 1.1rem;
+    font-family: "UnifrakturMaguntia", serif; color: var(--blood); font-size: 1.6rem; line-height: 1;
+  }
+  .commandments li:hover { background: linear-gradient(90deg, rgba(193,39,45,.08), transparent); }
+
+  /* split: heresy vs canon */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #3a3128; margin-top: 2rem; border: 1px solid #3a3128; }
+  .split > div { background: var(--char); padding: 1.5rem; }
+  .split h3 { font-family: "IBM Plex Mono", monospace; font-size: .8rem; letter-spacing: .3em; margin-bottom: .8rem; }
+  .split .heresy h3 { color: var(--blood); }
+  .split .canon h3 { color: var(--gold); }
+  .split ul { list-style: none; font-size: 1rem; }
+  .split li { padding: .25rem 0; }
+  .split .heresy li::before { content: "✗ "; color: var(--blood); }
+  .split .canon li::before { content: "✓ "; color: var(--gold); }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+
+  /* the ritual (diagram) */
+  pre.ritual {
+    font-family: "IBM Plex Mono", monospace; font-size: clamp(.55rem, 1.9vw, .85rem); line-height: 1.45;
+    color: var(--dim); background: var(--char); border: 1px solid #3a3128;
+    padding: 1.5rem; overflow-x: auto; margin-top: 2rem;
+  }
+  pre.ritual .r { color: var(--blood); }
+  pre.ritual .g { color: var(--gold); }
+  pre.ritual .w { color: var(--ink); }
+
+  /* terminal */
+  .terminal {
+    margin-top: 2rem; background: #050505; border: 1px solid #2a2a2a; border-radius: 6px;
+    box-shadow: 0 0 60px rgba(157,255,138,.06), inset 0 0 40px rgba(0,0,0,.8);
+    font-family: "IBM Plex Mono", monospace; font-size: .85rem;
+  }
+  .terminal .bar { padding: .5rem .8rem; border-bottom: 1px solid #222; color: #555; font-size: .75rem; display: flex; gap: .4rem; align-items: center; }
+  .terminal .bar i { width: 10px; height: 10px; border-radius: 50%; background: #333; display: inline-block; }
+  .terminal .bar i:first-child { background: var(--blood); }
+  #term { padding: 1rem; min-height: 22rem; color: var(--term); white-space: pre-wrap; word-break: break-word; text-shadow: 0 0 6px rgba(157,255,138,.4); }
+  #term .c { color: #6a6a6a; }
+  #term .p { color: var(--gold); }
+  #term .x { color: var(--blood); }
+  .cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--term); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* confessional */
+  .confess { margin-top: 2rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .confess input {
+    flex: 1 1 260px; background: var(--char); border: 1px solid #3a3128; color: var(--ink);
+    font-family: "IBM Plex Mono", monospace; font-size: .9rem; padding: .8rem 1rem; outline: none;
+  }
+  .confess input:focus { border-color: var(--blood); }
+  .confess button, .btn {
+    background: var(--blood); color: var(--ash); border: 0; font-family: "IBM Plex Mono", monospace;
+    font-weight: 600; padding: .8rem 1.4rem; cursor: pointer; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem;
+  }
+  .confess button:hover, .btn:hover { background: var(--gold); }
+  #verdict { margin-top: 1rem; font-family: "IBM Plex Mono", monospace; font-size: .9rem; min-height: 3em; color: var(--dim); }
+  #verdict b { color: var(--blood); font-weight: 600; }
+
+  .seal {
+    display: block; margin: 6rem auto 2rem; width: 140px; height: 140px;
+    filter: drop-shadow(0 0 20px rgba(193,39,45,.5));
+    transition: transform .6s cubic-bezier(.5,-0.5,.5,1.5);
+  }
+  .seal:hover { transform: rotate(-20deg) scale(1.1); }
+
+  footer {
+    text-align: center; padding: 2rem 16px 4rem; color: var(--dim);
+    font-family: "IBM Plex Mono", monospace; font-size: .75rem; letter-spacing: .1em;
+  }
+  footer .status { color: var(--blood); }
+
+  /* eye that follows you */
+  #eye { position: fixed; right: 18px; bottom: 18px; width: 54px; height: 30px; z-index: 50; opacity: .8; }
+  @media (max-width: 640px) { #eye { width: 40px; height: 22px; } }
+
+  .fade { opacity: 0; transform: translateY(30px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .fade.seen { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .fade { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="sigil" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#c1272d" stroke-width=".6">
+      <circle cx="100" cy="100" r="96"/>
+      <circle cx="100" cy="100" r="88"/>
+      <polygon points="100,12 176,144 24,144"/>
+      <polygon points="100,188 24,56 176,56"/>
+      <circle cx="100" cy="100" r="44"/>
+    </g>
+    <path id="ring" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0" fill="none"/>
+    <text font-family="IBM Plex Mono, monospace" font-size="5.2" fill="#c9a24a" letter-spacing="1.6">
+      <textPath href="#ring">NIHIL · CREDIMUS · NISI · QUOD · IPSI · CURRIMUS · ✦ · TRUST · NOTHING · YOU · DID · NOT · RUN · ✦ ·</textPath>
+    </text>
+  </svg>
+  <svg class="sigil inner" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#c9a24a" stroke-width=".8">
+      <rect x="40" y="40" width="120" height="120"/>
+      <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/>
+      <circle cx="100" cy="100" r="20"/>
+      <line x1="100" y1="0" x2="100" y2="200"/>
+      <line x1="0" y1="100" x2="200" y2="100"/>
+    </g>
+  </svg>
+  <div class="title">
+    <h1 class="glitch" id="name">heretic<span class="tld">.tools</span></h1>
+    <p class="tagline">The agent may do <b>anything</b>.<br>Nothing it does is <b>canon</b> until you run it yourself.</p>
+  </div>
+  <div class="scroll-hint">↓ DESCEND ↓</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><span>
+  ✦ every result traceable ✦ every run reproducible ✦ the agent never touches a published run ✦ uncommitted changes are never seen ✦ provenance or it didn't happen ✦ no daemons ✦ no servers ✦ just files and docker ✦
+  ✦ every result traceable ✦ every run reproducible ✦ the agent never touches a published run ✦ uncommitted changes are never seen ✦ provenance or it didn't happen ✦ no daemons ✦ no servers ✦ just files and docker ✦
+</span></div>
+
+<main>
+
+  <section class="fade">
+    <h2><span class="num">CAPUT I</span>On the Untrustworthiness of Agents</h2>
+    <p class="drop">Agents are swift at exploratory research, and that is precisely the problem. A figure in a report may come from a script that no longer exists, from data that was quietly modified, or from a run that never happened at all.</p>
+    <p><em>heretic</em> is a small command-line tool that provisions isolated research environments for autonomous agents (Claude Code) and separates <strong>working</strong> from <strong>publishing</strong>. Inside its cell the agent explores, writes, tests, and iterates as much as it likes. None of it is believed.</p>
+    <p>A result becomes scripture only when <em>you</em>, the human, execute the agent's submitted code from outside, in a clean container, with its provenance recorded, and accept what comes out.</p>
+  </section>
+
+  <section class="fade">
+    <h2><span class="num">CAPUT II</span>Heresy &amp; Canon</h2>
+    <div class="split">
+      <div class="heresy">
+        <h3>HERESY · the workspace</h3>
+        <ul>
+          <li>fully writable git repo</li>
+          <li>scratch ClickHouse database</li>
+          <li>a disposable container</li>
+          <li>anything goes, nothing counts</li>
+          <li>"trust me, it worked"</li>
+        </ul>
+      </div>
+      <div class="canon">
+        <h3>CANON · the published run</h3>
+        <ul>
+          <li>exact commit, archived</li>
+          <li>image digest + uv.lock</li>
+          <li>declared inputs only</li>
+          <li>output hashes, logs, timing</li>
+          <li>immutable as <span class="mono">name@n</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <h2><span class="num">CAPUT III</span>The Commandments</h2>
+    <ol class="commandments">
+      <li>The agent may do anything in its workspace.</li>
+      <li>The agent shall never create, modify, or delete a published run.</li>
+      <li>Every published run is produced from an exact snapshot of code, with declared inputs, and carries a record of its making.</li>
+      <li>Read-only is enforced by the platform, not by convention: Docker read-only mounts, ClickHouse grants. The agent never holds the Docker socket.</li>
+      <li>Only declared inputs exist during a run. What is not declared cannot be read.</li>
+      <li>Nothing happens on the host until the human runs a command. There are no daemons.</li>
+      <li>A revision is simply a new commit and a new submission. What is submitted is frozen.</li>
+    </ol>
+  </section>
+
+  <section class="fade">
+    <h2><span class="num">CAPUT IV</span>The Ritual</h2>
+    <pre class="ritual"><span class="r"> AGENT CONTAINER (untrusted)</span>                 <span class="g">HOST (human)</span>
+ ───────────────────────────                 ────────────
+ explore, test, commit
+ <span class="w">heretic-agent submit</span>
+   validate commit and manifest
+   write  mailbox/requests/&lt;sha&gt;   <span class="r">───────►</span>  <span class="w">heretic submissions</span>
+   wait for mailbox/responses/&lt;sha&gt;          <span class="w">heretic run &lt;sha&gt;</span>
+                                               archive commit,
+                                               run in fresh container
+                                               <span class="r">failed ──► answer written</span>
+                                             <span class="w">heretic accept &lt;sha&gt;</span>
+                                             <span class="w">heretic reject &lt;sha&gt; --reason</span>
+                                   <span class="g">◄───────</span>    answer written to mailbox
+   print answer, exit</pre>
+    <p style="margin-top:1.2rem">Host and agent speak only through files in a mailbox. A request without an answer is pending; a request with an answer is done. Interrupt anything, at any time. Nothing is lost but patience.</p>
+  </section>
+
+  <section class="fade">
+    <h2><span class="num">CAPUT V</span>Witness</h2>
+    <div class="terminal">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; ~/research — zsh</div>
+      <div id="term"></div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <h2><span class="num">CAPUT VI</span>The Confessional</h2>
+    <p>Has your agent told you something? Confess it here and receive judgement.</p>
+    <form class="confess" id="confess">
+      <input id="claim" maxlength="140" placeholder="e.g. &quot;the model improved accuracy by 14%&quot;" autocomplete="off">
+      <button type="submit">Confess</button>
+    </form>
+    <div id="verdict"></div>
+  </section>
+
+  <svg class="seal" viewBox="0 0 100 100" aria-label="seal">
+    <circle cx="50" cy="50" r="46" fill="#7a1418"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#c1272d" stroke-width="3" stroke-dasharray="2 3"/>
+    <circle cx="50" cy="50" r="36" fill="none" stroke="#e8dcc0" stroke-opacity=".3"/>
+    <text x="50" y="62" text-anchor="middle" font-family="UnifrakturMaguntia, serif" font-size="38" fill="#e8dcc0" fill-opacity=".85">H</text>
+  </svg>
+
+</main>
+
+<footer>
+  <p>heretic.tools · a tool for researchers who have learned not to believe</p>
+  <p style="margin-top:.6rem">status: <span class="status">design phase · not yet released</span></p>
+</footer>
+
+<svg id="eye" viewBox="0 0 60 34" aria-hidden="true">
+  <path d="M2 17 Q30 -8 58 17 Q30 42 2 17 Z" fill="#0d0b09" stroke="#c9a24a" stroke-width="1.5"/>
+  <circle id="iris" cx="30" cy="17" r="8" fill="#c1272d"/>
+  <circle id="pupil" cx="30" cy="17" r="3.5" fill="#0d0b09"/>
+</svg>
+
+<script>
+// glitch the title now and then
+const nameEl = document.getElementById('name');
+setInterval(() => {
+  if (Math.random() < .5) return;
+  nameEl.classList.remove('on'); void nameEl.offsetWidth; nameEl.classList.add('on');
+}, 2200);
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('seen')), { threshold: .15 });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+// the eye follows
+const iris = document.getElementById('iris'), pupil = document.getElementById('pupil'), eye = document.getElementById('eye');
+addEventListener('pointermove', e => {
+  const r = eye.getBoundingClientRect();
+  const a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+  const dx = Math.cos(a) * 9, dy = Math.sin(a) * 4;
+  for (const c of [iris, pupil]) { c.setAttribute('cx', 30 + dx); c.setAttribute('cy', 17 + dy); }
+});
+
+// terminal liturgy
+const script = [
+  ['c', '# the agent has been busy. let us see what it claims.'],
+  ['p', '$ ', 'heretic submissions'],
+  ['o', 'a1b2c3  rtt-study  pending   "Median RTT per country"'],
+  ['p', '$ ', 'heretic run a1b2c3'],
+  ['o', '→ archiving commit a1b2c3 ...\n→ fresh container, declared inputs only\n→ uv run main.py\n✓ succeeded in 41.7s'],
+  ['p', '$ ', 'heretic show a1b2c3'],
+  ['o', 'commit:   a1b2c3d4\nimage:    sha256:9f2e…c01a\ninputs:   measurement-docs@1, measurements.ping_2025\noutputs:  rtt_by_country.parquet  (sha256:41d0…)\n          rtt_by_country.png      (sha256:7be3…)'],
+  ['p', '$ ', 'heretic accept a1b2c3'],
+  ['g', '✦ published as rtt-by-country@1. it is now canon. ✦'],
+  ['c', '# the agent is notified. it cannot change what was written.'],
+];
+const term = document.getElementById('term');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function liturgy() {
+  term.innerHTML = '';
+  const cur = document.createElement('span'); cur.className = 'cursor';
+  for (const [kind, a, b] of script) {
+    const line = document.createElement('span');
+    term.insertBefore(line, null); term.appendChild(cur);
+    if (kind === 'p') {
+      line.innerHTML = '<span class="p">' + a + '</span>';
+      const cmd = document.createElement('span'); line.appendChild(cmd);
+      for (const ch of b) { cmd.textContent += ch; await sleep(45 + Math.random() * 70); }
+      await sleep(400);
+    } else {
+      if (kind === 'c') line.className = 'c';
+      if (kind === 'g') line.className = 'p';
+      line.textContent = a;
+      await sleep(kind === 'o' ? 700 : 900);
+    }
+    line.insertAdjacentText('beforeend', '\n');
+    term.appendChild(cur);
+  }
+  await sleep(6000);
+  liturgy();
+}
+let started = false;
+new IntersectionObserver(es => { if (!started && es[0].isIntersecting) { started = true; liturgy(); } }).observe(term);
+
+// confessional
+const verdicts = [
+  c => `<b>HERESY.</b> "${c}" has no commit hash. It did not happen.`,
+  c => `<b>UNVERIFIED.</b> Where is the provenance for "${c}"? Submit it. Run it. Then we talk.`,
+  c => `<b>REJECTED</b> --reason "trust is not a dependency in uv.lock"`,
+  c => `<b>PENDING.</b> Your claim waits in mailbox/requests/. It may wait forever.`,
+  c => `<b>HERESY.</b> The workspace is not scripture. "${c}" stays in the workspace.`,
+  c => `<b>ABSOLUTION DENIED.</b> The figure came from a script that no longer exists. Probably.`,
+];
+const esc = s => s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+document.getElementById('confess').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = document.getElementById('verdict');
+  const c = esc(document.getElementById('claim').value.trim() || 'it works on my machine');
+  v.textContent = 'consulting the provenance';
+  for (let i = 0; i < 3; i++) { await sleep(350); v.textContent += '.'; }
+  await sleep(300);
+  v.innerHTML = verdicts[Math.floor(Math.random() * verdicts.length)](c);
+});
+</script>
+</body>
+</html>
