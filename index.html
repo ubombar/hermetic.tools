@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hermetic</title>
-<meta name="description" content="hermetic: isolated research environments for autonomous AI agents. The agent may do anything. Nothing it does is canon until you run it yourself.">
+<meta name="description" content="hermetic: traceable research with AI agents. Claude Code explores in a marimo notebook; only a recorded run, from a committed notebook, is canon.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🜏</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
@@ -68,6 +68,12 @@
   }
   .tagline { font-style: italic; color: var(--dim); margin-top: 1rem; font-size: 1.25rem; }
   .tagline b { color: var(--ink); font-style: normal; font-weight: 400; }
+  .links { margin-top: 2rem; display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .links a {
+    font-family: "IBM Plex Mono", monospace; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none; border: 1px solid #3a3128; padding: .55rem 1rem; background: rgba(23,19,15,.7);
+  }
+  .links a:hover { color: var(--ash); background: var(--blood); border-color: var(--blood); }
   .scroll-hint {
     position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
     font-family: "IBM Plex Mono", monospace; font-size: .75rem; color: var(--dim);
@@ -237,13 +243,18 @@
   </svg>
   <div class="title">
     <h1 class="glitch" id="name">hermetic</h1>
-    <p class="tagline">The agent may do <b>anything</b>.<br>Nothing it does is <b>canon</b> until you run it yourself.</p>
+    <p class="tagline">The agent may do <b>anything</b>.<br>Nothing it says is <b>canon</b> until it is run, recorded, and merged by you.</p>
+    <nav class="links">
+      <a href="https://github.com/ubombar/hermetic">GitHub</a>
+      <a id="release" href="https://github.com/ubombar/hermetic/releases/latest">Latest release</a>
+      <a href="#initiation">Install</a>
+    </nav>
   </div>
   <div class="scroll-hint">↓ DESCEND ↓</div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track"><span class="half">
-  <i>every result traceable</i><i>every run reproducible</i><i>the agent never touches a published run</i><i>uncommitted changes are never seen</i><i>provenance or it didn't happen</i><i>no daemons</i><i>no servers</i><i>just git, docker and files</i>
+  <i>every result traceable</i><i>every run reproducible</i><i>numbers without a run are drafts</i><i>uncommitted changes are never run</i><i>provenance or it didn't happen</i><i>no daemons</i><i>no servers</i><i>just git, marimo and clickhouse</i>
 </span></div></div>
 
 <main>
@@ -251,31 +262,31 @@
   <section class="fade">
     <h2><span class="num">CAPUT I</span>On the Untrustworthiness of Agents</h2>
     <p class="drop">Agents are swift at exploratory research, and that is precisely the problem. A figure in a report may come from a script that no longer exists, from data that was quietly modified, or from a run that never happened at all.</p>
-    <p><em>hermetic</em> is a small command-line tool that provisions isolated research environments for autonomous agents (Claude Code) and separates <strong>working</strong> from <strong>publishing</strong>. Inside its cell the agent explores, writes, tests, and iterates as much as it likes. None of it is believed.</p>
-    <p>A result becomes scripture only when <em>you</em>, the human, execute the agent's submitted commit from outside, in a clean container, with its provenance recorded, and accept what comes out.</p>
+    <p><em>hermetic</em> is a small command-line tool that gives every research question its own cell: an ID, a git worktree, a brief, a <a href="https://marimo.io">marimo</a> notebook and a <a href="https://claude.com/claude-code">Claude Code</a> session. It separates <strong>exploring</strong> from <strong>running</strong>. Inside its cell the agent queries, plots and iterates as much as it likes. None of it is believed.</p>
+    <p>A result becomes scripture only when the <em>committed</em> notebook is run from nothing by <span class="mono" style="font-size:.85em">hermetic run</span>, its every query read back from the database's own log, its every file hashed, and <em>you</em>, the human, merge it.</p>
   </section>
 
   <section class="fade">
     <h2><span class="num">CAPUT II</span>Heresy &amp; Canon</h2>
     <div class="split">
       <div class="heresy">
-        <h3>HERESY · the workspace</h3>
+        <h3>HERESY · exploration</h3>
         <ul>
-          <li>fully writable git repo</li>
-          <li>scratch ClickHouse database</li>
-          <li>a disposable container</li>
+          <li>a live marimo notebook</li>
+          <li>scratch database <span class="mono">scratch_q0001</span></li>
+          <li>artifacts in a temp folder</li>
           <li>anything goes, nothing counts</li>
           <li>"trust me, it worked"</li>
         </ul>
       </div>
       <div class="canon">
-        <h3>CANON · the published run</h3>
+        <h3>CANON · the run</h3>
         <ul>
-          <li>exact git commit, verified</li>
-          <li>image ID + uv.lock + .python-version</li>
-          <li>only declared inputs granted</li>
-          <li>output hashes, row counts, logs</li>
-          <li>immutable as <span class="mono">name@n</span></li>
+          <li>exact git commit of the notebook</li>
+          <li>fresh sandbox, fresh database</li>
+          <li>every SQL query, from the query log</li>
+          <li>tables read, tables created, row counts</li>
+          <li>SHA-256 of every file, read-only as <span class="mono">Q0001/r7f3a2</span></li>
         </ul>
       </div>
     </div>
@@ -285,36 +296,32 @@
     <h2><span class="num">CAPUT III</span>The Commandments</h2>
     <ol class="commandments">
       <li>The agent may do anything in its workspace.</li>
-      <li>The agent shall never create, modify, or delete a published run.</li>
-      <li>Every published run is produced from an exact git commit, with only its declared inputs granted, and carries a record of its making.</li>
-      <li>Read-only is enforced by the platform, not by convention: Docker read-only mounts, ClickHouse grants. The agent never holds the Docker socket.</li>
-      <li>A run is granted only what it declares, and its provenance records exactly what was granted.</li>
-      <li>Nothing happens on the host until the human runs a command. There are no daemons.</li>
-      <li>A revision is simply a new commit and a new submission. What is submitted is frozen.</li>
+      <li>Numbers seen while exploring are drafts. Only a run may be cited, and always with its reference.</li>
+      <li>A run executes the committed notebook from nothing. Uncommitted changes are refused, or forced and confessed in the record.</li>
+      <li>Provenance comes from git and from the database's own query log, never from what the agent says it did.</li>
+      <li>A run is made read-only once written. Failed runs are kept, not hidden.</li>
+      <li>Nothing happens until someone runs a command. There are no daemons and no servers.</li>
+      <li>The human merges. hermetic never accepts, never merges, never deletes.</li>
     </ol>
   </section>
 
   <section class="fade">
     <h2><span class="num">CAPUT IV</span>The Ritual</h2>
-    <pre class="ritual"><span class="r"> AGENT CONTAINER (untrusted)</span>             <span class="g">HOST (human)</span>
- ───────────────────────────             ────────────
- explore, commit
- <span class="w">hermetic-agent test</span>
-   checks, then runs HEAD as the host would
- <span class="w">hermetic-agent submit</span>
-   git bundle of HEAD  <span class="r">────────────►</span>   /hermetic/submissions/&lt;sha&gt;
-   returns immediately
-                                         <span class="w">hermetic sub ps</span>
-                                           ingest: verify bundle,
-                                           fetch into host mirror
-                                         <span class="w">hermetic sub run &lt;sha&gt;</span>
-                                           fresh container,
-                                           declared inputs only
-                                         <span class="w">hermetic sub accept &lt;sha&gt;</span>
-                                         <span class="w">hermetic sub reject &lt;sha&gt; --reason</span>
- /hermetic/results/&lt;sha&gt;/  <span class="g">◄────────────</span>   outcome written to records
- claude session  <span class="g">◄── tmux send-keys ──</span>   one-line pointer</pre>
-    <p style="margin-top:1.2rem">Two channels, nothing more. The agent speaks by dropping a git bundle named after its full hash; git guarantees the hash means exactly that code. The host answers by writing the outcome to read-only records and typing a single line into the agent's Claude Code session: <span class="mono" style="font-size:.85em">Run a1b2c3d failed; see /hermetic/results/…</span>. If the session is down, nothing is lost. The agent reads its results when it wakes.</p>
+    <pre class="ritual"><span class="g"> HUMAN</span>                                   <span class="r">AGENT (Claude Code · worktree-q0001)</span>
+ ─────                                   ────────────────────────────────────
+ <span class="w">hermetic new</span> &lt; question
+   Q0001, committed
+ <span class="w">hermetic agent Q0001</span>  <span class="r">──────────►</span>   reads its CLAUDE.md
+                                         <span class="w">hermetic explore Q0001</span>
+ <span class="w">hermetic open Q0001</span>   <span class="g">◄── watch ──</span>     live notebook · scratch_q0001
+                                         explore, then commit
+                                         <span class="w">hermetic run Q0001</span>
+                                           fresh sandbox · run_q0001_r7f3a2
+                                           report.html · artifacts/ · run.json
+                                         commit the run
+ review Q0001/r7f3a2   <span class="g">◄────────────</span>   "Q0001/r7f3a2: the answer is 541"
+ <span class="w">git merge worktree-q0001</span></pre>
+    <p style="margin-top:1.2rem">One question, one worktree, one session. You follow the agent from the terminal, from claude.ai or from the Claude apps through Remote Control, and watch its notebook live with <span class="mono" style="font-size:.85em">hermetic open</span>. Every query it sends is tagged <span class="mono" style="font-size:.85em">log_comment = 'Q0001/r7f3a2'</span>, so the run's record is read from ClickHouse itself. What you merge is canon. What you don't, never happened.</p>
   </section>
 
   <section class="fade">
@@ -335,6 +342,22 @@
     <div id="verdict"></div>
   </section>
 
+  <section class="fade" id="initiation">
+    <h2><span class="num">CAPUT VII</span>Initiation</h2>
+    <p>You need git, <a href="https://docs.astral.sh/uv/">uv</a>, Claude Code and a ClickHouse server. marimo is summoned on demand.</p>
+    <pre class="ritual"><span class="c" style="color:#6a6a6a"># install</span>
+<span class="w">uv tool install git+https://github.com/ubombar/hermetic</span>
+
+<span style="color:#6a6a6a"># tell it where ClickHouse lives (once, in ~/.zshrc)</span>
+export HERMETIC_CLICKHOUSE_USER=me HERMETIC_CLICKHOUSE_PASSWORD=…
+
+<span style="color:#6a6a6a"># in any git repository</span>
+<span class="w">hermetic init</span> &amp;&amp; git add -A &amp;&amp; git commit -m "hermetic init"
+echo "# What is the 100th prime number?" | <span class="w">hermetic new</span>
+<span class="w">hermetic agent Q0001</span></pre>
+    <p style="margin-top:1.2rem">The full gospel is on <a href="https://github.com/ubombar/hermetic">GitHub</a>: the README, the specification, and every release.</p>
+  </section>
+
   <svg class="seal" viewBox="0 0 100 100" aria-label="seal">
     <circle cx="50" cy="50" r="46" fill="#7a1418"/>
     <circle cx="50" cy="50" r="46" fill="none" stroke="#c1272d" stroke-width="3" stroke-dasharray="2 3"/>
@@ -348,9 +371,10 @@
   <div class="orn">⚜ ─── ✠ ─── ⚜</div>
   <p class="colophon-end">Here endeth the page.</p>
   <p class="wrought">Wrought by the hand of <a href="https://github.com/ubombar">ubombar</a></p>
+  <p style="margin-top:.6rem"><a href="https://github.com/ubombar/hermetic" style="text-decoration:none">github.com/ubombar/hermetic</a> · MIT</p>
   <p class="relics" aria-hidden="true"><span>🕯️</span><span>🪶</span><span>📜</span><span>🗝️</span><span>⚔️</span></p>
   <p style="margin-top:1rem">Anno Domini MMXXVI · hermetic.tools</p>
-  <p style="margin-top:.4rem">status: <span class="status">design phase · not yet released</span></p>
+  <p style="margin-top:.4rem">status: <span class="status" id="release-status">alpha · released</span></p>
 </footer>
 
 <svg id="eye" viewBox="0 0 60 34" aria-hidden="true">
@@ -360,6 +384,18 @@
 </svg>
 
 <script>
+// latest release, asked of GitHub on every visit (falls back to the static text)
+fetch('https://api.github.com/repos/ubombar/hermetic/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rel => {
+    if (!rel.tag_name || !rel.html_url) return;
+    const a = document.getElementById('release');
+    a.textContent = 'Latest · ' + rel.tag_name;
+    a.href = rel.html_url;
+    document.getElementById('release-status').textContent = 'alpha · ' + rel.tag_name + ' released';
+  })
+  .catch(() => {});
+
 // marquee: duplicate the strip so it loops seamlessly
 const half = document.querySelector('.marquee .half');
 half.after(half.cloneNode(true));
@@ -386,16 +422,18 @@ addEventListener('pointermove', e => {
 
 // terminal liturgy
 const script = [
-  ['c', '# the agent has been busy. let us see what it claims.'],
-  ['p', '$ ', 'hermetic sub ps'],
-  ['o', 'SHA      TASK       NAME            STATE\na1b2c3d  rtt-study  rtt_by_country  pending'],
-  ['p', '$ ', 'hermetic sub run a1b2c3d'],
-  ['o', '→ ingest: bundle verified, commit in mirror\n→ fresh container, declared inputs only\n→ installing locked dependencies ...\n✓ succeeded in 41.7s'],
-  ['p', '$ ', 'hermetic sub inspect a1b2c3d'],
-  ['o', 'commit:   a1b2c3d4e5f6…\nimage:    sha256:9f2e…c01a  linux/arm64\ninputs:   measurement_docs@1\n          measurements.ping_2025  (8.1M rows)\noutputs:  rtt_by_country.parquet  sha256:41d0…\n          rtt_by_country  1,842 rows · MergeTree'],
-  ['p', '$ ', 'hermetic sub accept a1b2c3d'],
-  ['g', '✦ published as rtt_by_country@1. it is now canon. ✦'],
-  ['c', '# the agent is told. it cannot change what was written.'],
+  ['c', '# a question is given a name.'],
+  ['p', '$ ', 'echo "# What is the 100th prime number?" | hermetic new'],
+  ['o', 'Q0001'],
+  ['p', '$ ', 'hermetic agent Q0001'],
+  ['c', '# a session opens: "Q0001 · What is the 100th prime number?"\n# it explores, it commits, it runs:'],
+  ['p', '$ ', 'hermetic run Q0001'],
+  ['o', 'Run:    Q0001/r7f3a2\nCommit: 6d5d0e1a9c…\nStatus: success'],
+  ['p', '$ ', 'cat .hermetic/runs/Q0001/r7f3a2/run.json'],
+  ['o', '"commit":         "6d5d0e1a9c…",\n"forced":         false,\n"tables_created": [{"name": "run_q0001_r7f3a2.primes", "rows": 168}],\n"queries":        [ 7 queries, from system.query_log ],\n"files": {\n  "report.html":        "sha256:41d0…",\n  "artifacts/answer.csv": "sha256:9f2e…"\n}'],
+  ['p', '$ ', 'git merge worktree-q0001'],
+  ['g', '✦ Q0001/r7f3a2 is now canon. the 100th prime is 541. ✦'],
+  ['c', '# the run is read-only. its record cannot be talked out of.'],
 ];
 const term = document.getElementById('term');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -430,9 +468,9 @@ new IntersectionObserver(es => { if (!started && es[0].isIntersecting) { started
 // confessional
 const verdicts = [
   c => `<b>HERESY.</b> "${c}" has no commit hash. It did not happen.`,
-  c => `<b>UNVERIFIED.</b> Where is the provenance for "${c}"? Submit it. Run it. Then we talk.`,
-  c => `<b>REJECTED</b> --reason "trust is not a dependency in uv.lock"`,
-  c => `<b>PENDING.</b> Your claim waits in /hermetic/submissions/. No human has run it. It may wait forever.`,
+  c => `<b>UNVERIFIED.</b> Where is the run reference for "${c}"? Commit it. Run it. Then we talk.`,
+  c => `<b>REFUSED.</b> error: the working tree has 3 uncommitted change(s): commit first, or use --force`,
+  c => `<b>DRAFT.</b> "${c}" was seen while exploring. Drafts are not cited.`,
   c => `<b>HERESY.</b> The workspace is not scripture. "${c}" stays in the workspace.`,
   c => `<b>ABSOLUTION DENIED.</b> The figure came from a script that no longer exists. Probably.`,
 ];
